@@ -37,8 +37,6 @@ const Profile: React.FC = () => {
   const objetivosOptions = ['Emagrecer', 'Ganhar massa', 'Controlar diabetes', 'Saúde geral', 'Performance esportiva', 'Reeducação alimentar'];
   const atividadeOptions = ['Sedentário', 'Levemente ativo', 'Moderadamente ativo', 'Muito ativo', 'Extremamente ativo'];
   const patologiasOptions = ['Diabetes', 'Hipertensão', 'Hipotireoidismo', 'Hipertireoidismo', 'Síndrome do ovário policístico', 'Doença celíaca', 'Colesterol alto'];
-  const restricoesOptions = ['Lactose', 'Glúten', 'Açúcar', 'Carne vermelha', 'Frutos do mar'];
-  const alergiasOptions = ['Amendoim', 'Leite', 'Ovo', 'Soja', 'Trigo', 'Frutos do mar'];
 
   useEffect(() => {
     fetchData();
@@ -49,21 +47,13 @@ const Profile: React.FC = () => {
     try {
       const [patientRes, consultationsRes, plansRes] = await Promise.all([
         supabase.from('pacientes').select('*').eq('id', id).single(),
-        supabase.from('consultas').select('*').eq('id_paciente', id).order('data_consulta', { ascending: false }),
-        // Check column name - based on list_tables it was 'paciente_id' in consultations, but let me double check
+        supabase.from('consultas').select('*').eq('paciente_id', id).order('data_consulta', { ascending: false }),
+        supabase.from('planos_alimentares').select('*').eq('paciente_id', id).order('created_at', { ascending: false })
       ]);
-      
-      // Rectifying column names based on list_tables output earlier:
-      // public.consultas: paciente_id
-      // public.planos_alimentares: paciente_id
-      
-      const { data: pData } = await supabase.from('pacientes').select('*').eq('id', id).single();
-      const { data: cData } = await supabase.from('consultas').select('*').eq('paciente_id', id).order('data_consulta', { ascending: false });
-      const { data: mData } = await supabase.from('planos_alimentares').select('*').eq('paciente_id', id).order('created_at', { ascending: false });
 
-      if (pData) setPatient(pData);
-      if (cData) setConsultations(cData);
-      if (mData) setMealPlans(mData);
+      if (patientRes.data) setPatient(patientRes.data);
+      if (consultationsRes.data) setConsultations(consultationsRes.data);
+      if (plansRes.data) setMealPlans(plansRes.data);
     } catch (error) {
       console.error('Erro ao buscar dados:', error);
     } finally {
