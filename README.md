@@ -1,73 +1,73 @@
-# React + TypeScript + Vite
+# Sistema Nutri Sab 🥗
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Um sistema completo de gestão para nutricionistas, desenvolvido com foco em performance, estética premium e segurança de dados.
 
-Currently, two official plugins are available:
+## 🚀 O Projeto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+O **Sistema Nutri Sab** foi idealizado para facilitar o dia a dia de profissionais da nutrição. Ele permite o gerenciamento centralizado de pacientes, acompanhamento de evolução antropométrica, registro de hábitos e histórico de consultas, tudo em uma interface moderna e intuitiva.
 
-## React Compiler
+## ✨ Principais Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Gestão de Pacientes**: Cadastro completo e organizado em etapas (Dados Pessoais, Clínico e Hábitos).
+- **Perfil do Paciente**: Painel centralizado com todas as informações, consultas e planos alimentares.
+- **Acompanhamento de Evolução**: Gráficos dinâmicos de peso para visualização clara do progresso do paciente.
+- **Histórico de Consultas**: Registro detalhado de medidas (cintura, quadril, % de gordura) e observações clínicas.
+- **Autenticação e Segurança**: Sistema protegido por Supabase Auth e políticas de RLS (Row Level Security).
+- **Design Premium**: Interface responsiva, com estética moderna, animações suaves e foco na melhor experiência do usuário (UX).
 
-## Expanding the ESLint configuration
+## 🛠️ Tecnologias Utilizadas
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+O projeto utiliza as tecnologias mais robustas do mercado:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Frontend**: [React](https://reactjs.org/) com [Vite](https://vitejs.dev/) para um desenvolvimento veloz.
+- **Linguagem**: [TypeScript](https://www.typescriptlang.org/) para maior segurança e qualidade de código.
+- **Backend & Database**: [Supabase](https://supabase.com/) (PostgreSQL + Auth).
+- **Estilização**: CSS Vanilla (Design System proprietário para máxima performance e controle visual).
+- **Gráficos**: [Recharts](https://recharts.org/).
+- **Ícones**: [Lucide React](https://lucide.dev/).
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 👨‍💻 Processo de Desenvolvimento
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Este projeto foi construído através de uma metodologia de **Pair Programming** entre o desenvolvedor e o assistente de IA **Antigravity**. O desenvolvimento seguiu um fluxo iterativo e rigoroso:
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+1.  **Arquitetura**: Planejamento do esquema do banco de dados no Supabase e fluxos de navegação.
+2.  **UI/UX**: Implementação de um sistema de design consistente baseado em tokens CSS.
+3.  **Desenvolvimento Modular**: Criação de componentes reutilizáveis e páginas focadas em tarefas específicas.
+4.  **Segurança**: Revisão constante de segurança, garantindo que credenciais sensíveis nunca fossem expostas ou versionadas.
+5.  **Qualidade**: Processo de build contínuo para garantir a ausência de erros de compilação.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## ⚙️ Como Executar o Projeto
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Pré-requisitos
+- Node.js instalado
+- Conta no Supabase
+
+### Instalação
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/healthlogadm-sketch/SistemaNutriSab.git
+   ```
+2. Instale as dependências:
+   ```bash
+   npm install
+   ```
+3. Configure as variáveis de ambiente:
+   Crie um arquivo `.env` na raiz do projeto com suas credenciais:
+   ```env
+   VITE_SUPABASE_URL=sua_url_do_supabase
+   VITE_SUPABASE_ANON_KEY=sua_chave_anon_do_supabase
+   ```
+4. Inicie o servidor:
+   ```bash
+   npm run dev
+   ```
+
+## 🌐 Deploy
+
+O projeto está configurado para deploy imediato. Ao realizar o deploy (Vercel, Netlify, etc.), lembre-se de:
+- Configurar o comando de build como `npm run build`.
+- Definir o diretório de saída como `dist`.
+- Adicionar as variáveis de ambiente (`VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`) no painel da plataforma.
+
+---
+Desenvolvido por **Rubens** em colaboração com **Antigravity AI**.
