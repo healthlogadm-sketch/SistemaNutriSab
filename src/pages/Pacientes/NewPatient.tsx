@@ -101,8 +101,17 @@ const NewPatient: React.FC = () => {
     });
   };
 
+  const handleNextStep = () => {
+    if (activeTab === 'pessoal') setActiveTab('clinico');
+    else if (activeTab === 'clinico') setActiveTab('habitos');
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // Se não estiver na última aba, não faz nada (submissão bloqueada)
+    if (activeTab !== 'habitos') return;
+
     if (!formData.nome) return;
 
     setLoading(true);
@@ -318,9 +327,9 @@ const NewPatient: React.FC = () => {
             <div className="form-actions">
               <button type="button" className="btn-secondary" onClick={() => navigate('/pacientes')}>Cancelar</button>
               {activeTab !== 'habitos' ? (
-                <button type="button" className="btn-primary" onClick={() => setActiveTab(activeTab === 'pessoal' ? 'clinico' : 'habitos')}>Próximo</button>
+                <button type="button" className="btn-primary" onClick={handleNextStep}>Próxima Etapa</button>
               ) : (
-                <button type="submit" className="btn-primary" disabled={loading}>{loading ? 'Salvando...' : 'Criar Paciente'}</button>
+                <button type="submit" className="btn-primary" disabled={loading}>{loading ? 'Salvando...' : 'Salvar Paciente'}</button>
               )}
             </div>
           </form>
